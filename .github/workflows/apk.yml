@@ -14,11 +14,12 @@ jobs:
 
       - name: Download MiDaS Model
         run: |
-          echo "Downloading correct MiDaS model (FP32 version)..."
+          echo "Downloading correct FP32 MiDaS model and renaming to match project requirement..."
           mkdir -p android/app/src/main/assets
-          curl -L -o android/app/src/main/assets/midas_small_256.tflite https://huggingface.co/mlboydaisuke/midas-small-litert/resolve/main/midas_small_256.tflite
+          # 下载 FP32 版本，但保存为项目期望的 fp16 文件名
+          curl -L -o android/app/src/main/assets/midas_small_256_fp16.tflite https://huggingface.co/mlboydaisuke/midas-small-litert/resolve/main/midas_small_256.tflite
           echo "Model downloaded. Checking file size:"
-          ls -lh android/app/src/main/assets/midas_small_256.tflite
+          ls -lh android/app/src/main/assets/midas_small_256_fp16.tflite
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
